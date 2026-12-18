@@ -11,7 +11,7 @@ license: MIT
 version: 0.1.0
 date-released: "2026-06-08"
 repository-code: "https://github.com/arm2arm/shboost24"
-url: "https://github.com/arm2arm/shboost24/tree/qcsh24"
+url: "https://github.com/arm2arm/shboost24"
 keywords:
   - Gaia DR3
   - XP spectra
