@@ -198,7 +198,7 @@ print(f"Running label index: {ii}, with fraction: {frac}")
 
 label = pred_vec[ii]
 #rawdata = fetch_data(frac=frac)
-rawdata = fetch_data(fpath=f"data/sample_5.parq",frac=frac)
+rawdata = fetch_data(fpath=os.environ.get("SH24_DATA", "data/sample_5.parq"),frac=frac)
 
 #rawdata=clean_data_by_nan(rawdata)
 data=prepare_data(rawdata,label,random_state=42,frac=1.0)
@@ -236,7 +236,7 @@ def train_sh23_model(data,params,label="target",mlflow_experiment_id=0):
     y_test = test[[label]]
     
     # enable auto logging
-    mlflow.set_tracking_uri("http://localhost:5000")
+    mlflow.set_tracking_uri(os.environ.get("MLFLOW_TRACKING_URI", "http://localhost:5000"))
     mlflow.xgboost.autolog()
     dtrain = xgb.DMatrix(X_train, label=y_train, weight=weights)
     dtest =  xgb.DMatrix(X_test, label=y_test)
