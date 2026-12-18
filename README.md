@@ -93,7 +93,7 @@ You can use the provided `Makefile` to quickly execute commands:
 - `make install` - Install python dependencies
 - `make start` or `make start-mlflow` - Start MLflow server
 - `make image` - Build the Docker image
-- `make data` - Download the combined training set data file if it doesn't exist
+- `make data` - Download the combined training set data file and sample files (`sample_1.parq`, `sample_5.parq`, `sample_10.parq`) if they don't exist (requires ~4GB disk space)
 - `make run-help` - Show run options for mlflowxgb.py
 - `make run-<n> [percent]` - Run mlflowxgb.py with argument `<n>` and optionally `<percent>%` data (e.g., `make run-0 10` runs with 10% data, default is 1)
 
@@ -108,5 +108,23 @@ Smoke test
    apptainer exec -B /data/mlruns:/data/mlruns -B /home/hermes:/app mlflow.sif /app/entrypoint.sh
    or (server-only): apptainer exec -B /data/mlruns:/data/mlruns -B /home/hermes:/app mlflow.sif mlflow server --backend-store-uri sqlite:///mlflow.db --default-artifact-root /data/mlruns --host 0.0.0.0 --port 5123
 3) Run training on sample: python3 src/mlflowxgb.py 0
-   Note: For quick testing and iteration, you can run training on a 5% sample of the data and reduce the `num_boost_round` parameter in `xgb.train` to 250 (from the default 1000) inside `src/mlflowxgb.py`, e.g. using `make run-0 5`.
+   Note: For quick testing and iteration, you can run training on a 5% sample of the data and reduce the `num_boost_round` parameter in `xgb.train` to 250 (from the default 1000) inside `src/mlflowxgb.py`, e.g. using `make run-0 5`. Running with 5% data requires about 4-6GB RAM maximum.
+
+Citation
+
+If you use this code or the SHBoost 2024 catalogue, please cite the SHBoost 2024 paper:
+
+  A. Khalatyan, F. Anders, C. Chiappini, A. B. A. Queiroz, S. Nepal, M. dal Ponte,
+  C. Jordi, G. Guiglion, M. Valentini, G. Torralba Elipe, M. Steinmetz,
+  M. Pantaleoni-González, S. Malhotra, Ó. Jiménez-Arranz, H. Enke, L. Casamiquela,
+  J. Ardèvol, "Transferring spectroscopic stellar labels to 217 million Gaia DR3 XP
+  stars with SHBoost", Astronomy & Astrophysics 691, A98 (2024)
+  DOI: 10.1051/0004-6361/202451427
+  arXiv: 2407.06963
+
+Machine-readable citation metadata is provided in `CITATION.cff`.
+
+License
+
+MIT — see `LICENSE`. Copyright (c) 2026 Arman Khalatyan, Leibniz-Institut für Astrophysik Potsdam (AIP).
 
