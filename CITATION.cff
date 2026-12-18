@@ -1,0 +1,73 @@
+cff-version: 1.2.0
+message: "If you use this software or the SHBoost 2024 catalogue, please cite the SHBoost 2024 paper (Khalatyan et al. 2024, A&A 691, A98)."
+title: "SHBoost 2024: XGBoost automated machine-learning pipeline for Gaia DR3 XP stellar labels"
+type: software
+authors:
+  - family-names: Khalatyan
+    given-names: Arman
+    affiliation: "Leibniz-Institut für Astrophysik Potsdam (AIP), An der Sternwarte 16, 14482 Potsdam, Germany"
+    orcid: "https://orcid.org/0000-0002-8913-0690"
+license: MIT
+version: 0.1.0
+date-released: "2026-06-08"
+repository-code: "https://github.com/arm2arm/shboost24"
+url: "https://github.com/arm2arm/shboost24/tree/qcsh24"
+keywords:
+  - Gaia DR3
+  - XP spectra
+  - stellar parameters
+  - machine learning
+  - XGBoost
+  - SHBoost
+  - StarHorse
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Khalatyan
+      given-names: A.
+    - family-names: Anders
+      given-names: F.
+    - family-names: Chiappini
+      given-names: C.
+    - family-names: Queiroz
+      given-names: A. B. A.
+    - family-names: Nepal
+      given-names: S.
+    - family-names: dal Ponte
+      given-names: M.
+    - family-names: Jordi
+      given-names: C.
+    - family-names: Guiglion
+      given-names: G.
+    - family-names: Valentini
+      given-names: M.
+    - family-names: Torralba Elipe
+      given-names: G.
+    - family-names: Steinmetz
+      given-names: M.
+    - family-names: Pantaleoni-González
+      given-names: M.
+    - family-names: Malhotra
+      given-names: S.
+    - family-names: Jiménez-Arranz
+      given-names: "Ó."
+    - family-names: Enke
+      given-names: H.
+    - family-names: Casamiquela
+      given-names: L.
+    - family-names: Ardèvol
+      given-names: J.
+  title: "Transferring spectroscopic stellar labels to 217 million Gaia DR3 XP stars with SHBoost"
+  journal: "Astronomy & Astrophysics"
+  volume: 691
+  start: A98
+  year: 2024
+  doi: "10.1051/0004-6361/202451427"
+  identifiers:
+    - type: doi
+      value: "10.1051/0004-6361/202451427"
+    - type: other
+      description: "arXiv preprint"
+      value: "arXiv:2407.06963"
+    - type: url
+      value: "https://arxiv.org/abs/2407.06963"
