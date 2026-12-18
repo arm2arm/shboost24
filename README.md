@@ -103,11 +103,28 @@ You can use the provided `Makefile` to quickly execute commands:
 
 Smoke test
 
-1) Create sample data: python3 scripts/make_sample_parquet.py
+Quick end-to-end check, no S3 download (synthetic data, ~1 min):
+
+   scripts/run_smoke.sh
+
+It generates a synthetic sample with the full training schema, starts a local
+MLflow server on port 5000 if one is not already listening, trains label index
+0 (logdist50) on that sample and leaves all outputs (mlflow.db, mlruns/, logs,
+prediction plots) in `.smoke/`. Override with `PYTHON=../venv/bin/python`,
+`SMOKE_N=<rows>`, `SMOKE_LABEL=<index>`, `SMOKE_MLFLOW_PORT=<port>`.
+
+Manual equivalent:
+
+1) Create sample data: python3 scripts/make_sample_parquet.py --n 2000   (writes data/sample.parq)
 2) Start MLflow server (inside apptainer or locally):
    apptainer exec -B /data/mlruns:/data/mlruns -B /home/hermes:/app mlflow.sif /app/entrypoint.sh
    or (server-only): apptainer exec -B /data/mlruns:/data/mlruns -B /home/hermes:/app mlflow.sif mlflow server --backend-store-uri sqlite:///mlflow.db --default-artifact-root /data/mlruns --host 0.0.0.0 --port 5123
-3) Run training on sample: python3 src/mlflowxgb.py 0
+3) Run training on the sample: SH24_DATA=data/sample.parq python3 src/mlflowxgb.py 0 100
+
+By default `src/mlflowxgb.py` reads `data/sample_5.parq` (downloaded by `make data`);
+`SH24_DATA` overrides that path and `MLFLOW_TRACKING_URI` overrides the tracking
+server (default `http://localhost:5000`). For real data see the note on running
+with 5% of `sample_5.parq`:
    Note: For quick testing and iteration, you can run training on a 5% sample of the data and reduce the `num_boost_round` parameter in `xgb.train` to 250 (from the default 1000) inside `src/mlflowxgb.py`, e.g. using `make run-0 5`. Running with 5% data requires about 4-6GB RAM maximum.
 
 Citation

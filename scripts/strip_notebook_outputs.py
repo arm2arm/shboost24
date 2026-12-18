@@ -1,6 +1,6 @@
 import nbformat
 from pathlib import Path
-for ip in Path('src').glob('*.ipynb'):
+for ip in sorted(Path('src').rglob('*.ipynb')):
     nb = nbformat.read(str(ip), as_version=4)
     changed = False
     for cell in nb.cells:
